@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Fix Linux launches for medium/large handoffs by lowering the inline prompt
+  threshold below Linux's per-argument `MAX_ARG_STRLEN` limit. Larger handoffs
+  now use pointer mode instead of failing with `Argument list too long`.
+
 ## 0.1.0
 
 Initial public release.

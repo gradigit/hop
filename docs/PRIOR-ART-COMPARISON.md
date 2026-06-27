@@ -1,4 +1,4 @@
-# Prior-Art Comparison — hop v0.1.0
+# Prior-Art Comparison — hop v0.1.1
 
 Date: 2026-06-28
 Depth: refresh pass
@@ -30,7 +30,7 @@ Verified locally on this machine:
 |---|---:|---|
 | Claude Code | 2.1.195 | `--continue`, `--resume`, `--fork-session`, `--worktree`, `--tmux`, `claude agents` |
 | Codex CLI | 0.142.0 | `resume`, `fork`, `archive`, `delete`, `unarchive`, `--cd`, `resume --last`, `resume --all` |
-| hop | 0.1.0 | `to`, `fork`, `spawn`, `schedule`, `status`, `resume`, `list`, `export` |
+| hop | 0.1.1 | `to`, `fork`, `spawn`, `schedule`, `status`, `resume`, `list`, `export` |
 
 Local smoke checks:
 

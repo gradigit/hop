@@ -33,7 +33,7 @@ what was removed & why) · `docs/PRIOR-ART-COMPARISON.md` (current prior-art mat
 - `hop/discover.py` — session enumeration + current-session/status metadata (exact, ancestor, and repo-contained cwd matching)
 - `hop/distill.py` — LLM extraction fallback (granted **no tools**, no `bypassPermissions`)
 - `hop/cli.py` — command surface: `hop` · `hop to <tool>` · `hop status` · `hop resume` · `hop fork [<name>] [--worktree]` · `hop spawn <name>` · `hop schedule <delay> <prompt>` · `hop fork ls|path|merge|trash` · `hop list` · `hop export`  (agent via `--claude`/`--codex`/`--agent`/`--source`; permission bypass opt-in via `--yolo`/`HOP_YOLO=1`)
-- `tests/test_hop.py` (core parser/render/inject/terminal) · `tests/test_clone.py` (fork isolation: APFS/worktree/merge/trash) · `tests/test_cli_fork.py` (fork CLI + YOLO + agent-choice) · `tests/test_spawn.py` (`hop spawn`) · `tests/test_schedule.py` (`hop schedule`) · `tests/test_status_resume.py` (`hop status`/`hop resume`) — **88 tests**
+- `tests/test_hop.py` (core parser/render/inject/terminal) · `tests/test_clone.py` (fork isolation: APFS/worktree/merge/trash) · `tests/test_cli_fork.py` (fork CLI + YOLO + agent-choice) · `tests/test_spawn.py` (`hop spawn`) · `tests/test_schedule.py` (`hop schedule`) · `tests/test_status_resume.py` (`hop status`/`hop resume`) — **89 tests**
 
 ## Design principles — do NOT regress these (each was hard-won; see docs/REVIEW.md)
 - **Deterministic, external core.** Must work when the source agent is rate-limited and can't act —

@@ -218,17 +218,19 @@ session is complete. What is **capped or omitted** by design:
 - If the source session was **compacted**, its pre-compaction detail is already the tool's summary
   (lossy at the source, before `hop`).
 - Secrets are **best-effort redacted**; artifacts are written `0600`.
+- Large handoffs use a compact file-read pointer instead of passing the whole context as one argv;
+  this avoids Linux's per-argument `E2BIG` / "Argument list too long" failure.
 
 Possible-confusion notes: the handoff arrives as one user-role message (each line tagged
 `[USER]`/`[ASSISTANT]`); rewound/abandoned attempts appear chronologically (later state supersedes);
 re-handing-off a session that was itself a handoff nests the prior context (fenced + nonce-marked).
 
 ## Status
-v0.1.0 — **handoff** is mature/validated: FULL = lossless-on-messages (~100% fact-recall in probes),
+v0.1.1 — **handoff** is mature/validated: FULL = lossless-on-messages (~100% fact-recall in probes),
 ~98% extract, **live claude→codex generation verified**, codex→claude continuation, `hop list` flags
 exhausted sessions incl. credits-based plans, `hop status`/`hop resume` recover the right repo
 harness quickly, sub-agent reports get a ~6× cap, and `hop schedule` queues reset-time prompts back
-into Ghostty/cmux/tmux sessions. **88 unit tests.**
+into Ghostty/cmux/tmux sessions. **89 unit tests.**
 
 **Isolated forks (`hop fork <name>` / `hop spawn`)** are built + unit-tested — with
 explicit agent choice (`--claude`/`--codex`/`--agent`) and opt-in permission bypass (`--yolo` /

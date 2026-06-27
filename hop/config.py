@@ -26,10 +26,11 @@ CODEX_WARN_PCT = 90.0
 VALID_TOOLS = ("claude", "codex")
 
 
-# Deliver the handoff inline (`"$(cat file)"`) when the message is under this many
-# bytes; above it, fall back to a "read this file" pointer (avoids ARG_MAX / E2BIG).
-# Kept well under macOS ARG_MAX (1 MiB) to leave room for env + the rest of argv.
-SAFE_INLINE_BYTES = 480_000
+# Deliver the handoff inline (`"$(cat file)"`) only when the first-message argv
+# will be safely below platform limits. Linux has a per-argument MAX_ARG_STRLEN
+# of 128 KiB, so a single large prompt arg can fail even when total ARG_MAX has
+# room. Above this, fall back to a compact "read this file" pointer.
+SAFE_INLINE_BYTES = 96_000
 
 
 def now_stamp(epoch: float | None = None) -> str:

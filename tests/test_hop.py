@@ -413,6 +413,14 @@ def test_target_command_inline_vs_pointer(monkeypatch):
     assert "read that ENTIRE file" in ptr and "$(cat" not in ptr
 
 
+def test_inline_threshold_stays_under_linux_single_arg_limit():
+    """Linux MAX_ARG_STRLEN is 128 KiB; a single prompt argv above that fails with E2BIG."""
+    from hop import cli
+    assert config.SAFE_INLINE_BYTES <= 96_000
+    assert cli._should_inline_message("x" * 80_000)
+    assert not cli._should_inline_message("x" * 130_000)
+
+
 def test_infer_tool_from_file(tmp_path):
     """FINDING W7: infer tool from the file, not cwd."""
     from hop.cli import _infer_tool_from_file

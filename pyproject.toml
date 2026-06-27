@@ -1,6 +1,6 @@
 [project]
 name = "seamless-handoff"
-version = "0.1.0"
+version = "0.1.1"
 description = "Deterministic, external session handoff between Claude Code and Codex CLI"
 readme = "README.md"
 requires-python = ">=3.10"

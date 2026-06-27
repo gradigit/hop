@@ -129,6 +129,10 @@ def _target_command(tool: str, artifact_path: str, model: str | None, inline: bo
     return f'{shlex.quote(binp)} {y}{m}{shlex.quote(instr)}'
 
 
+def _should_inline_message(message: str) -> bool:
+    return len(message.encode("utf-8")) <= config.SAFE_INLINE_BYTES
+
+
 def _age_label(age: float) -> str:
     if age < 60:
         return f"{int(age)}s"
@@ -288,7 +292,7 @@ def cmd_switch(args):
         session, args.strategy, args.budget, allow_llm=not args.no_llm, model=args.model)
     message = inject.build_message(artifact, source, args.next)
     stamp = config.now_stamp()
-    inline = len(message.encode("utf-8")) <= config.SAFE_INLINE_BYTES
+    inline = _should_inline_message(message)
 
     if args.no_spawn:
         if args.print_artifact:
