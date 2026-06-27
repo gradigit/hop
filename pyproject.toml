@@ -1,0 +1,82 @@
+[project]
+name = "seamless-handoff"
+version = "0.1.0"
+description = "Deterministic, external session handoff between Claude Code and Codex CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "gradigit" }]
+keywords = ["agent", "cli", "codex", "claude", "handoff", "terminal"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development",
+  "Topic :: Terminals",
+]
+dependencies = []   # stdlib-only core — zero supply-chain risk
+
+[project.urls]
+Homepage = "https://github.com/gradigit/hop"
+Repository = "https://github.com/gradigit/hop"
+Issues = "https://github.com/gradigit/hop/issues"
+
+[project.optional-dependencies]
+tokens = ["tiktoken"]   # optional: precise budget accounting; falls back to a char estimate
+
+[project.scripts]
+hop = "hop.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+exclude = [
+  "/.forge-evals",
+  "/.git",
+  "/.hop",
+  "/.pytest_cache",
+  "/.venv",
+  "/architect",
+  "/build",
+  "/dist",
+  "/HANDOFF.md",
+  "/FORGE-HANDOFF.md",
+  "/FORGE-STATUS.md",
+  "/hop/.hop",
+  "/research/raw",
+  "**/__pycache__",
+  "**/*.pyc",
+  ".DS_Store",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["hop"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/AGENTS.md",
+  "/CHANGELOG.md",
+  "/CONTRIBUTING.md",
+  "/LICENSE",
+  "/README.md",
+  "/SECURITY.md",
+  "/docs/MASTER-PLAN.md",
+  "/docs/PRIOR-ART-COMPARISON.md",
+  "/docs/REVIEW.md",
+  "/experiments/RESULTS.md",
+  "/hop",
+  "/pyproject.toml",
+  "/research/FINDINGS.md",
+  "/tests",
+  "/uv.lock",
+]
