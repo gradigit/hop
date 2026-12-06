@@ -6,7 +6,7 @@ can't act. (Lossless on the conversation; verbose reasoning/tool-output are capp
 
 ```
 hop                 # snapshot this session → open a new tab continuing it in the OTHER tool
-hop to codex        # … to a specific tool
+hop to codex        # … to a specific tool (shorthand: hop codex / hop claude)
 hop status          # show this repo's Claude/Codex sessions, models, timestamps, limit state
 hop resume          # resume the newest session for this repo (Claude or Codex) in this terminal
 hop fork            # native-fork this session into a new tab (same tool, same dir)
@@ -33,7 +33,7 @@ hop export          # print the handoff artifact (pipe / inspect)
   it falls back to a deterministic DENSE transcript, then a budget-capped tail, or an LLM
   **extraction** (~98% recall at ~3k tokens) if available. See "Fidelity & limits" below.
 - **Real new tab.** A terminal-adapter layer opens an actual new tab in your repo (Ghostty
-  validated; WezTerm/kitty/iTerm2/tmux/Apple Terminal supported).
+  validated; Herdr (incl. the Windows app over WSL2), WezTerm/kitty/iTerm2/tmux/Apple Terminal supported).
 
 See `docs/MASTER-PLAN.md` for the architecture, `experiments/RESULTS.md` for the data, and
 `docs/PRIOR-ART-COMPARISON.md` for the current prior-art matrix.
@@ -46,7 +46,7 @@ uv tool install .
 # or with precise token accounting:
 uv tool install --with tiktoken .
 
-# from GitHub, after the repo is public:
+# from GitHub:
 uv tool install --with tiktoken git+https://github.com/gradigit/hop.git
 ```
 
@@ -230,7 +230,7 @@ v0.1.1 — **handoff** is mature/validated: FULL = lossless-on-messages (~100% f
 ~98% extract, **live claude→codex generation verified**, codex→claude continuation, `hop list` flags
 exhausted sessions incl. credits-based plans, `hop status`/`hop resume` recover the right repo
 harness quickly, sub-agent reports get a ~6× cap, and `hop schedule` queues reset-time prompts back
-into Ghostty/cmux/tmux sessions. **89 unit tests.**
+into Ghostty/cmux/tmux sessions. **93 unit tests.**
 
 **Isolated forks (`hop fork <name>` / `hop spawn`)** are built + unit-tested — with
 explicit agent choice (`--claude`/`--codex`/`--agent`) and opt-in permission bypass (`--yolo` /

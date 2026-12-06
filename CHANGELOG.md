@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- Herdr terminal adapter (`hc run` + `herdr.space` label → new tab in the caller's space); works
+  with the Windows Herdr app driving herdr-core inside WSL2.
+- Fix LLM distill crash when `--model` is unset (distiller now uses `HOP_DISTILL_MODEL`, default sonnet).
+- Ignore Codex multi-agent worker transcripts (`source.subagent`) when picking/listing sessions.
+- `hop claude` / `hop codex` shorthand for `hop to …`; `--dry-run` prints the adapter and removes its artifact.
+- Tests isolate the caller's terminal/`HOP_YOLO` env.
+
 ## 0.1.1
 
 - Fix Linux launches for medium/large handoffs by lowering the inline prompt

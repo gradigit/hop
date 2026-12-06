@@ -50,8 +50,13 @@ def _infer_tool_from_file(path: str) -> str | None:
 def _distill(session, model, note_prefix):
     try:
         from . import distill
-        return distill.extract(session, model=model), ""
+        # The distiller is always a headless Claude call; --model names the TARGET's model (it may be
+        # a Codex model, or unset → None, which used to crash the subprocess argv).
+        dmodel = os.environ.get("HOP_DISTILL_MODEL") or "sonnet"
+        return distill.extract(session, model=dmodel), ""
     except Exception as e:
+        if os.environ.get("HOP_DEBUG"):
+            import traceback; traceback.print_exc()
         return None, f"{note_prefix} ({e}); used deterministic fallback."
 
 
@@ -313,7 +318,12 @@ def cmd_switch(args):
         return 2
     if args.dry_run:
         print(f"[dry-run] would spawn {target} in a new tab (strategy={used}, {tok:,} tok)")
-        print(f"[dry-run] cwd={cwd}\n[dry-run] cmd={tcmd}")
+        ad = terminals.get(args.terminal) if args.terminal else terminals.detect()
+        print(f"[dry-run] cwd={cwd}\n[dry-run] adapter={getattr(ad, 'name', args.terminal)}\n[dry-run] cmd={tcmd}")
+        try:
+            os.unlink(path)          # a dry run must not leave handoff files behind
+        except OSError:
+            pass
         if note: _eprint(note)
         return 0
 
@@ -931,6 +941,10 @@ def build_parser():
 
 def main(argv=None):
     ap = build_parser()
+    argv = list(sys.argv[1:] if argv is None else argv)
+    # shorthand: `hop claude` / `hop codex` == `hop to claude` / `hop to codex`
+    if argv and argv[0] in ("claude", "codex"):
+        argv.insert(0, "to")
     args = ap.parse_args(argv)
     if args.cmd == "to":
         args.target = args.target
