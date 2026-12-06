@@ -46,6 +46,43 @@ class Cmux:
     def spawn(self, exec_cmd, cwd, title="hop"): return _run(self.name, self.build(exec_cmd, cwd, title))
 
 
+class Herdr:
+    """Herdr (herdr.dev) via herdr-core's `hc` CLI. Works on Linux/macOS and inside WSL2 when the
+    Windows Herdr app runs its terminals in the distro. Herdr's app shows an hc terminal when it
+    carries `herdr.space=<id>`; with no `herdr.tab` label it gets a NEW TAB in that space. So we read
+    the caller terminal's space label ($HC_TERMINAL_ID) and start the launcher there. `--no-parent`
+    keeps the new agent alive independently of the terminal hop was run from."""
+    name = "herdr"
+    def _bin(self): return shutil.which("hc") or shutil.which("herdr-core")
+    def detect(self): return bool(os.environ.get("HC_TERMINAL_ID"))
+    def available(self): return self._bin() is not None
+    def _space(self):
+        tid = os.environ.get("HC_TERMINAL_ID")
+        if not tid or not self._bin():
+            return None
+        try:
+            import json
+            p = subprocess.run([self._bin(), "get", tid, "--json"], capture_output=True, text=True, timeout=10)
+            return (json.loads(p.stdout).get("labels") or {}).get("herdr.space")
+        except Exception:
+            return None
+    def build(self, exec_cmd, cwd, title="hop", space=None):
+        argv = [self._bin() or "hc", "run", "--bg", "--no-parent", "--no-notify", "--cwd", cwd,
+                "--label", f"hop={title.replace('→', '-to-')}"]
+        if space:
+            argv += ["--label", f"herdr.space={space}"]
+        return argv + ["bash", "-lc", exec_cmd]
+    def spawn(self, exec_cmd, cwd, title="hop"):
+        from . import SpawnResult
+        space = self._space()
+        argv = self.build(exec_cmd, cwd, title, space)
+        if not space:
+            return SpawnResult(False, self.name,
+                               "this hc terminal has no herdr.space label (not shown in the Herdr app); "
+                               f"run in a new tab instead:\n  cd {cwd} && {exec_cmd}", argv)
+        return _run(self.name, argv)
+
+
 class WezTerm:
     name = "wezterm"
     def detect(self): return os.environ.get("TERM_PROGRAM", "").lower() == "wezterm" or "WEZTERM_PANE" in os.environ

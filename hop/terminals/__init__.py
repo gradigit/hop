@@ -29,6 +29,7 @@ class SpawnResult:
 # signal that must win over the host-terminal adapters (GATE-B).
 _ADAPTERS = [
     _others.Cmux(),
+    _others.Herdr(),   # before tmux/host terminals: HC_TERMINAL_ID is unambiguous
     _ghostty.Ghostty(),
     _others.WezTerm(), _others.Kitty(), _others.ITerm2(),
     _others.Tmux(), _others.AppleTerminal(), _others.Generic(),

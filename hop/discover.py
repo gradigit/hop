@@ -105,6 +105,11 @@ def _peek_codex(path: str) -> tuple[str, str, dict[str, str]]:
                 cwd = p.get("cwd", "") or cwd
                 sid = p.get("id", "") or sid
                 meta["cli_version"] = p.get("cli_version", "") or meta["cli_version"]
+                # Codex multi-agent workers (spawn_agent) record source={"subagent": …}; like Claude's
+                # subagents/ transcripts they are never the session the user means to hop or resume.
+                src = p.get("source")
+                if isinstance(src, dict) and "subagent" in src:
+                    meta["subagent"] = "1"
                 git = p.get("git") or {}
                 if isinstance(git, dict):
                     meta["git_branch"] = git.get("branch", "") or meta["git_branch"]
@@ -165,12 +170,16 @@ def list_sessions(cwd: Optional[str] = None, tool: Optional[str] = None,
         if cwd is None:
             ref = SessionRef(tool=tl, path=path, mtime=mtime)
             ref.cwd, ref.session_id, meta = _peek(path, tl)
+            if meta.get("subagent"):
+                continue
             ref.git_branch = meta.get("git_branch", "")
             ref.model = meta.get("model", "")
             ref.cli_version = meta.get("cli_version", "")
             rank = 0
         else:
             c, sid, meta = _peek(path, tl)
+            if meta.get("subagent"):
+                continue
             rank = _cwd_rank(c, target)   # None unless exact (0) or ancestor (1)
             if rank is None:
                 continue
